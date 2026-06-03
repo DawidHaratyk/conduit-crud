@@ -6,8 +6,13 @@ type TokenProvider = () => string | null;
 
 let tokenProvider: TokenProvider | null = null;
 
+const defaultApiBaseUrl =
+  window.location.hostname === "localhost" && window.location.port !== "3000"
+    ? "http://localhost:3000/api"
+    : "/api";
+
 export const apiClient = axios.create({
-  baseURL: process.env.REACT_APP_API_BASE_URL || "/api",
+  baseURL: process.env.REACT_APP_API_BASE_URL || defaultApiBaseUrl,
   headers: {
     "Content-Type": "application/json",
   },

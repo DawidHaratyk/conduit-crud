@@ -10,7 +10,7 @@
 docker-compose up
 ```
 
-The backend should be reachable on `http://localhost:3000` and the database on `localhost:3306`.
+The frontend should be reachable on `http://localhost:8080`, the backend on `http://localhost:3000`, and the database on `localhost:3306`.
 
 ## Install
 
@@ -60,6 +60,20 @@ docker run --rm -p 8080:80 job-assignment-frontend-engineer
 ```
 
 Open `http://localhost:8080/`.
+
+## Compose Verification
+
+Bring up the full review stack:
+
+```bash
+docker-compose up --build
+```
+
+This starts:
+
+- frontend on `http://localhost:8080`
+- backend on `http://localhost:3000`
+- database on `localhost:3306`
 
 ## Manual Acceptance Smoke Test
 

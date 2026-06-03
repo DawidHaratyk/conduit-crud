@@ -65,7 +65,16 @@ export default function ArticlePage() {
   }
 
   if (!currentArticle) {
-    return null;
+    return (
+      <>
+        <Header />
+        <div className="article-page">
+          <div className="container page">
+            <ErrorMessage message="Unable to render article." />
+          </div>
+        </div>
+      </>
+    );
   }
 
   const article = currentArticle;

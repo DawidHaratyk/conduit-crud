@@ -60,7 +60,16 @@ export default function ProfilePage() {
   }
 
   if (!currentProfile) {
-    return null;
+    return (
+      <>
+        <Header />
+        <div className="profile-page">
+          <div className="container page">
+            <ErrorMessage message="Unable to render profile." />
+          </div>
+        </div>
+      </>
+    );
   }
 
   const profile = currentProfile;

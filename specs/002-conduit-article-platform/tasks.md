@@ -153,12 +153,12 @@
 
 **Purpose**: Final integration, verification, and assignment readiness across all stories.
 
-- [ ] T044 [P] Remove or quarantine unused required-scope static pages Editor, Settings, LoginRegister, Logout, Article, ArticleList, and Profile from `src/`
-- [ ] T045 [P] Ensure Conduit design classes and hosted CSS assumptions remain intact in `public/index.html` and all `src/pages/*.tsx`
-- [ ] T046 [P] Add consistent user-readable copy for loading, empty, network error, unauthorized, and not-found states across `src/pages/*.tsx`
-- [ ] T047 Run lint and focused test command `npm test -- --watchAll=false` and fix issues in `src/`
-- [ ] T048 Run production build `npm run build` and fix issues in `src/` or `package.json`
-- [ ] T049 Verify assignment Docker commands from `specs/002-conduit-article-platform/quickstart.md` and fix runtime issues in `Dockerfile`, `nginx.conf`, or `src/api/client.ts`
+- [X] T044 [P] Remove or quarantine unused required-scope static pages Editor, Settings, LoginRegister, Logout, Article, ArticleList, and Profile from `src/`
+- [X] T045 [P] Ensure Conduit design classes and hosted CSS assumptions remain intact in `public/index.html` and all `src/pages/*.tsx`
+- [X] T046 [P] Add consistent user-readable copy for loading, empty, network error, unauthorized, and not-found states across `src/pages/*.tsx`
+- [X] T047 Run lint and focused test command `npm test -- --watchAll=false` and fix issues in `src/`
+- [X] T048 Run production build `npm run build` and fix issues in `src/` or `package.json`
+- [X] T049 Verify assignment Docker commands from `specs/002-conduit-article-platform/quickstart.md` and fix runtime issues in `Dockerfile`, `nginx.conf`, or `src/api/client.ts`
 - [ ] T050 Manually smoke test homepage, article page, profile page, login, logout, favorite, and follow flows against the running backend at `http://localhost:8080/`
 
 ---
