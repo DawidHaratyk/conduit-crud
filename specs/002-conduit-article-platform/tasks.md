@@ -96,10 +96,10 @@
 
 ### Implementation for User Story 3
 
-- [ ] T028 [P] [US3] Add profile query and follow/unfollow mutation shells with `["profile", username]` key in `src/queries/profiles.ts`
-- [ ] T029 [P] [US3] Add author article list query key `["articles", "author", username, { limit, offset }]` in `src/queries/articles.ts`
-- [ ] T030 [US3] Implement ProfilePage with live profile header, optional follower count, Avatar fallback, authored article list, loading/error/empty states in `src/pages/ProfilePage.tsx`
-- [ ] T031 [US3] Wire `/profile/:username` route to ProfilePage and remove static Profile required routing in `src/App.tsx`
+- [X] T028 [P] [US3] Add profile query and follow/unfollow mutation shells with `["profile", username]` key in `src/queries/profiles.ts`
+- [X] T029 [P] [US3] Add author article list query key `["articles", "author", username, { limit, offset }]` in `src/queries/articles.ts`
+- [X] T030 [US3] Implement ProfilePage with live profile header, optional follower count, Avatar fallback, authored article list, loading/error/empty states in `src/pages/ProfilePage.tsx`
+- [X] T031 [US3] Wire `/profile/:username` route to ProfilePage and remove static Profile required routing in `src/App.tsx`
 
 **Checkpoint**: User Story 3 works independently after foundational data hooks are available.
 

@@ -71,12 +71,15 @@ src/
 │   ├── FavoriteButton.tsx
 │   ├── FollowButton.tsx
 │   ├── Header.tsx
-│   └── LoadingMessage.tsx
+│   ├── LoadingMessage.tsx
+│   └── ProfileArticleList.tsx
 ├── context/
 │   └── AuthContext.tsx
 ├── mutations/
 │   ├── useFavoriteArticle.ts
-│   └── useUnfavoriteArticle.ts
+│   ├── useFollowProfile.ts
+│   ├── useUnfavoriteArticle.ts
+│   └── useUnfollowProfile.ts
 ├── queries/
 │   ├── useArticleQuery.ts
 │   ├── useArticlesQuery.ts
