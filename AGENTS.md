@@ -8,3 +8,4 @@ specs/002-conduit-article-platform/plan.md
 
 - Do not add `import React from "react"` in components
 - Prefer TypeScript's type inference over explicit annotations when the inferred type is clear and correct
+- Always design state management to minimize unnecessary re-renders and ensure only the UI affected by a state change is updated.

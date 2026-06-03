@@ -56,15 +56,15 @@
 
 ### Tests for User Story 1
 
-- [ ] T017 [P] [US1] Add ArticleCard rendering test for title, description, author link, article link, date, and favorite count in `src/tests/ArticleCard.test.tsx`
+- [X] T017 [P] [US1] Add ArticleCard rendering test for title, description, author link, article link, date, and favorite count in `src/tests/ArticleCard.test.tsx`
 
 ### Implementation for User Story 1
 
-- [ ] T018 [P] [US1] Add article list React Query hook with pagination query key `["articles", { limit, offset }]` in `src/queries/articles.ts`
-- [ ] T019 [P] [US1] Implement reusable ArticleCard component using Conduit preview markup in `src/components/ArticleCard.tsx`
-- [ ] T020 [US1] Implement HomePage with live article list, pagination state, loading, error, and empty states in `src/pages/HomePage.tsx`
-- [ ] T021 [US1] Wire homepage route `/` to HomePage and article route links to `/:slug` in `src/App.tsx`
-- [ ] T022 [US1] Remove or bypass static ArticleList usage from required routing in `src/ArticleList.tsx`
+- [X] T018 [P] [US1] Add article list React Query hook with pagination query key `["articles", { limit, offset }]` in `src/queries/articles.ts`
+- [X] T019 [P] [US1] Implement reusable ArticleCard component using Conduit preview markup in `src/components/ArticleCard.tsx`
+- [X] T020 [US1] Implement HomePage with live article list, pagination state, loading, error, and empty states in `src/pages/HomePage.tsx`
+- [X] T021 [US1] Wire homepage route `/` to HomePage and article route links to `/:slug` in `src/App.tsx`
+- [X] T022 [US1] Remove or bypass static ArticleList usage from required routing in `src/ArticleList.tsx`
 
 **Checkpoint**: User Story 1 is fully functional and testable independently.
 
