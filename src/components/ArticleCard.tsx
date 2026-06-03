@@ -5,9 +5,9 @@ import { useFavoriteArticle } from "../mutations/useFavoriteArticle";
 import { useUnfavoriteArticle } from "../mutations/useUnfavoriteArticle";
 import { Article } from "../types/article";
 import { formatArticleDate } from "../utils/date";
+import { useAuth } from "../context/AuthContext";
 import Avatar from "./Avatar";
 import FavoriteButton from "./FavoriteButton";
-import { useAuth } from "../context/AuthContext";
 
 interface ArticleCardProps {
   article: Article;
@@ -41,8 +41,8 @@ export default function ArticleCard({ article }: ArticleCardProps) {
   const isPending = favoriteArticle.isPending || unfavoriteArticle.isPending;
 
   return (
-    <div className="article-preview">
-      <div className="article-meta">
+    <div className="article-preview post-preview">
+      <div className="article-meta post-meta">
         <Link to={`/profile/${currentArticle.author.username}`}>
           <Avatar src={currentArticle.author.image} alt={currentArticle.author.username} />
         </Link>
@@ -55,6 +55,7 @@ export default function ArticleCard({ article }: ArticleCardProps) {
         <FavoriteButton
           favoritesCount={currentArticle.favoritesCount}
           active={currentArticle.favorited}
+          className="pull-xs-right"
           pending={isPending}
           unauthenticated={!isAuthenticated}
           onClick={handleFavoriteClick}

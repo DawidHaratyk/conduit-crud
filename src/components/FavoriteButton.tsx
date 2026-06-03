@@ -1,6 +1,7 @@
 interface FavoriteButtonProps {
   favoritesCount: number;
   active?: boolean;
+  className?: string;
   pending?: boolean;
   unauthenticated?: boolean;
   onClick?: () => void;
@@ -9,15 +10,17 @@ interface FavoriteButtonProps {
 export default function FavoriteButton({
   favoritesCount,
   active = false,
+  className,
   pending = false,
   unauthenticated = false,
   onClick,
 }: FavoriteButtonProps) {
-  const className = active ? "btn btn-sm btn-primary" : "btn btn-sm btn-outline-primary";
+  const baseClassName = active ? "btn btn-sm btn-primary" : "btn btn-sm btn-outline-primary";
+  const buttonClassName = className ? `${baseClassName} ${className}` : baseClassName;
 
   return (
     <button
-      className={className}
+      className={buttonClassName}
       type="button"
       disabled={pending}
       aria-disabled={pending}

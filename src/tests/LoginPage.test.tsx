@@ -6,7 +6,7 @@ import LoginPage from "../pages/LoginPage";
 
 const mockLoginState = {
   error: null as unknown,
-  isLoading: false,
+  isPending: false,
 };
 const mockMutateAsync = jest.fn();
 
@@ -19,14 +19,14 @@ jest.mock("../context/AuthContext", () => ({
 jest.mock("../mutations/useLogin", () => ({
   useLogin: () => ({
     error: mockLoginState.error,
-    isLoading: mockLoginState.isLoading,
+    isLoading: mockLoginState.isPending,
     mutateAsync: mockMutateAsync,
   }),
 }));
 
 beforeEach(() => {
   mockLoginState.error = null;
-  mockLoginState.isLoading = false;
+  mockLoginState.isPending = false;
   mockMutateAsync.mockReset();
 });
 
@@ -55,7 +55,7 @@ test("submits email and password credentials", async () => {
 });
 
 test("disables the submit button while login is pending", () => {
-  mockLoginState.isLoading = true;
+  mockLoginState.isPending = true;
   renderLoginPage();
 
   expect(screen.getByRole("button", { name: "Sign in" })).toBeDisabled();

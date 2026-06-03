@@ -1,5 +1,5 @@
 import { FormEvent, useMemo, useState } from "react";
-import { Link, Redirect, useHistory, useLocation } from "react-router-dom";
+import { Redirect, useHistory, useLocation } from "react-router-dom";
 
 import ErrorMessage from "../components/ErrorMessage";
 import Header from "../components/Header";
@@ -14,7 +14,7 @@ export default function LoginPage() {
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const { error, isPending, mutateAsync } = useLogin();
+  const { error, isLoading, mutateAsync } = useLogin();
 
   const redirectPath = useMemo(() => location.state?.from?.pathname || "/", [location.state]);
 
@@ -36,9 +36,6 @@ export default function LoginPage() {
           <div className="row">
             <div className="col-md-6 offset-md-3 col-xs-12">
               <h1 className="text-xs-center">Sign in</h1>
-              <p className="text-xs-center">
-                <Link to="/register">Need an account?</Link>
-              </p>
 
               {error ? <ErrorMessage message={getApiErrorMessage(error)} /> : null}
 
@@ -50,7 +47,7 @@ export default function LoginPage() {
                     placeholder="Email"
                     value={email}
                     onChange={event => setEmail(event.target.value)}
-                    disabled={isPending}
+                    disabled={isLoading}
                   />
                 </fieldset>
                 <fieldset className="form-group">
@@ -60,7 +57,7 @@ export default function LoginPage() {
                     placeholder="Password"
                     value={password}
                     onChange={event => setPassword(event.target.value)}
-                    disabled={isPending}
+                    disabled={isLoading}
                   />
                 </fieldset>
                 <button className="btn btn-lg btn-primary pull-xs-right" type="submit" disabled={isLoading}>

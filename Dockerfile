@@ -2,7 +2,7 @@ FROM mhart/alpine-node:14.17.3 AS build-env
 WORKDIR /app
 ENV DISABLE_ESLINT_PLUGIN=true
 ADD package.json package-lock.json ./
-RUN npm ci
+RUN npm install -g npm@8 && npm ci
 ADD . .
 RUN npm run build
 

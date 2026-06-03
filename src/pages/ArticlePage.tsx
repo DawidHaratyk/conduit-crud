@@ -13,8 +13,10 @@ import { useFollowProfile } from "../mutations/useFollowProfile";
 import { useUnfavoriteArticle } from "../mutations/useUnfavoriteArticle";
 import { useUnfollowProfile } from "../mutations/useUnfollowProfile";
 import { useArticleQuery } from "../queries/useArticleQuery";
+import { useProfileQuery } from "../queries/useProfileQuery";
 import { Article } from "../types/article";
 import { formatArticleDate } from "../utils/date";
+import { isSameUser } from "../utils/users";
 
 interface ArticleRouteParams {
   slug: string;
@@ -27,22 +29,67 @@ export default function ArticlePage() {
 
   const [currentArticle, setCurrentArticle] = useState<Article | null>(null);
 
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated, user } = useAuth();
   const { data, error, isError, isLoading } = useArticleQuery(slug);
+  const authorUsername = data?.article.author.username || "";
+  const { data: authorProfile } = useProfileQuery(authorUsername);
   const favoriteArticle = useFavoriteArticle();
   const unfavoriteArticle = useUnfavoriteArticle();
   const followProfile = useFollowProfile();
   const unfollowProfile = useUnfollowProfile();
 
   useEffect(() => {
-    setCurrentArticle(data?.article || null);
-  }, [data]);
+    if (!data?.article) {
+      setCurrentArticle(null);
+      return;
+    }
+
+    setCurrentArticle(currentValue => {
+      const nextArticle = data.article;
+      const baseArticle =
+        currentValue && currentValue.slug === nextArticle.slug
+          ? {
+              ...nextArticle,
+              ...currentValue,
+              author: {
+                ...nextArticle.author,
+                ...currentValue.author,
+              },
+            }
+          : nextArticle;
+
+      if (!authorProfile) {
+        return baseArticle;
+      }
+
+      const mergedAuthor = {
+        ...baseArticle.author,
+        ...authorProfile,
+      };
+
+      if (
+        currentValue &&
+        currentValue.slug === baseArticle.slug &&
+        currentValue.author.following === mergedAuthor.following &&
+        currentValue.author.followersCount === mergedAuthor.followersCount &&
+        currentValue.favorited === baseArticle.favorited &&
+        currentValue.favoritesCount === baseArticle.favoritesCount
+      ) {
+        return currentValue;
+      }
+
+      return {
+        ...baseArticle,
+        author: mergedAuthor,
+      };
+    });
+  }, [authorProfile, data]);
 
   if (isLoading) {
     return (
       <>
         <Header />
-        <div className="article-page">
+        <div className="article-page post-page">
           <div className="container page">
             <LoadingMessage message="Loading article..." />
           </div>
@@ -55,7 +102,7 @@ export default function ArticlePage() {
     return (
       <>
         <Header />
-        <div className="article-page">
+        <div className="article-page post-page">
           <div className="container page">
             <ErrorMessage message={error instanceof Error ? error.message : "Unable to load article."} />
           </div>
@@ -68,7 +115,7 @@ export default function ArticlePage() {
     return (
       <>
         <Header />
-        <div className="article-page">
+        <div className="article-page post-page">
           <div className="container page">
             <ErrorMessage message="Unable to render article." />
           </div>
@@ -78,6 +125,7 @@ export default function ArticlePage() {
   }
 
   const article = currentArticle;
+  const isOwnArticle = isSameUser(user?.username, article.author.username);
 
   async function handleFavoriteClick() {
     if (!isAuthenticated) {
@@ -117,12 +165,12 @@ export default function ArticlePage() {
   return (
     <>
       <Header />
-      <div className="article-page">
+      <div className="article-page post-page">
         <div className="banner">
           <div className="container">
             <h1>{article.title}</h1>
 
-            <div className="article-meta">
+            <div className="article-meta post-meta">
               <Link to={`/profile/${article.author.username}`}>
                 <Avatar src={article.author.image} alt={article.author.username} />
               </Link>
@@ -132,15 +180,19 @@ export default function ArticlePage() {
                 </Link>
                 <span className="date">{formatArticleDate(article.createdAt)}</span>
               </div>
-              <FollowButton
-                authorName={article.author.username}
-                active={article.author.following}
-                followersCount={article.author.followersCount}
-                pending={isFollowPending}
-                unauthenticated={!isAuthenticated}
-                onClick={handleFollowClick}
-              />
-              &nbsp;&nbsp;
+              {!isOwnArticle ? (
+                <>
+                  <FollowButton
+                    authorName={article.author.username}
+                    active={article.author.following}
+                    followersCount={article.author.followersCount}
+                    pending={isFollowPending}
+                    unauthenticated={!isAuthenticated}
+                    onClick={handleFollowClick}
+                  />
+                  &nbsp;&nbsp;
+                </>
+              ) : null}
               <FavoriteButton
                 favoritesCount={article.favoritesCount}
                 active={article.favorited}
@@ -153,7 +205,7 @@ export default function ArticlePage() {
         </div>
 
         <div className="container page">
-          <div className="row article-content">
+          <div className="row article-content post-content">
             <div className="col-md-12">
               {article.body.split(/\n+/).map(paragraph => (
                 <p key={paragraph}>{paragraph}</p>
@@ -163,8 +215,8 @@ export default function ArticlePage() {
 
           <hr />
 
-          <div className="article-actions">
-            <div className="article-meta">
+          <div className="article-actions post-actions">
+            <div className="article-meta post-meta">
               <Link to={`/profile/${article.author.username}`}>
                 <Avatar src={article.author.image} alt={article.author.username} />
               </Link>
@@ -174,15 +226,19 @@ export default function ArticlePage() {
                 </Link>
                 <span className="date">{formatArticleDate(article.createdAt)}</span>
               </div>
-              <FollowButton
-                authorName={article.author.username}
-                active={article.author.following}
-                followersCount={article.author.followersCount}
-                pending={isFollowPending}
-                unauthenticated={!isAuthenticated}
-                onClick={handleFollowClick}
-              />
-              &nbsp;
+              {!isOwnArticle ? (
+                <>
+                  <FollowButton
+                    authorName={article.author.username}
+                    active={article.author.following}
+                    followersCount={article.author.followersCount}
+                    pending={isFollowPending}
+                    unauthenticated={!isAuthenticated}
+                    onClick={handleFollowClick}
+                  />
+                  &nbsp;
+                </>
+              ) : null}
               <FavoriteButton
                 favoritesCount={article.favoritesCount}
                 active={article.favorited}

@@ -1,6 +1,7 @@
 interface FollowButtonProps {
   authorName: string;
   active?: boolean;
+  className?: string;
   pending?: boolean;
   unauthenticated?: boolean;
   followersCount?: number;
@@ -10,16 +11,19 @@ interface FollowButtonProps {
 export default function FollowButton({
   authorName,
   active = false,
+  className,
   pending = false,
   unauthenticated = false,
   followersCount,
   onClick,
 }: FollowButtonProps) {
-  const className = active ? "btn btn-sm btn-secondary" : "btn btn-sm btn-outline-secondary";
+  const baseClassName = active ? "btn btn-sm btn-secondary" : "btn btn-sm btn-outline-secondary";
+  const buttonClassName = className ? `${baseClassName} ${className}` : baseClassName;
+  const actionLabel = active ? "Unfollow" : "Follow";
 
   return (
     <button
-      className={className}
+      className={buttonClassName}
       type="button"
       disabled={pending}
       aria-disabled={pending}
@@ -27,7 +31,7 @@ export default function FollowButton({
       onClick={onClick}
     >
       <i className="ion-plus-round" />
-      &nbsp; Follow {authorName}
+      &nbsp; {actionLabel} {authorName}
       {typeof followersCount === "number" ? <span className="counter">({followersCount})</span> : null}
     </button>
   );

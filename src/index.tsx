@@ -6,6 +6,7 @@ import App from "./App";
 import { AuthProvider } from "./context/AuthContext";
 import reportWebVitals from "./reportWebVitals";
 import { appQueryClient } from "./utils/queryClient";
+import "./index.css";
 
 ReactDOM.render(
   <React.StrictMode>

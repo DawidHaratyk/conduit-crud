@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 interface AvatarProps {
   src?: string | null;
@@ -6,11 +6,28 @@ interface AvatarProps {
   className?: string;
 }
 
-const PLACEHOLDER_IMAGE = "https://static.productionready.io/images/smiley-cyrus.jpg";
+const PLACEHOLDER_IMAGE = "/avatar-placeholder.svg";
 
 export default function Avatar({ src, alt, className }: AvatarProps) {
-  const [failed, setFailed] = useState(false);
-  const imageSrc = !failed && src ? src : PLACEHOLDER_IMAGE;
+  const [hasImageError, setHasImageError] = useState(false);
 
-  return <img src={imageSrc} alt={alt} className={className} onError={() => setFailed(true)} />;
+  const normalizedSrc = src?.trim();
+  const imageSrc = !hasImageError && normalizedSrc ? normalizedSrc : PLACEHOLDER_IMAGE;
+
+  useEffect(() => {
+    setHasImageError(false);
+  }, [normalizedSrc]);
+
+  return (
+    <img
+      src={imageSrc}
+      alt={alt}
+      className={className}
+      onError={() => {
+        if (imageSrc !== PLACEHOLDER_IMAGE) {
+          setHasImageError(true);
+        }
+      }}
+    />
+  );
 }

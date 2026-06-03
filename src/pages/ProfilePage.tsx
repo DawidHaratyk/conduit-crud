@@ -12,6 +12,7 @@ import { useFollowProfile } from "../mutations/useFollowProfile";
 import { useUnfollowProfile } from "../mutations/useUnfollowProfile";
 import { useProfileQuery } from "../queries/useProfileQuery";
 import { Profile } from "../types/profile";
+import { isSameUser } from "../utils/users";
 
 interface ProfileRouteParams {
   username: string;
@@ -24,7 +25,7 @@ export default function ProfilePage() {
 
   const [currentProfile, setCurrentProfile] = useState<Profile | null>(null);
 
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated, user } = useAuth();
   const { data, error, isError, isLoading } = useProfileQuery(username);
   const followProfile = useFollowProfile();
   const unfollowProfile = useUnfollowProfile();
@@ -73,6 +74,7 @@ export default function ProfilePage() {
   }
 
   const profile = currentProfile;
+  const isOwnProfile = isSameUser(user?.username, profile.username);
 
   async function handleFollowClick() {
     if (!isAuthenticated) {
@@ -85,7 +87,7 @@ export default function ProfilePage() {
     setCurrentProfile(nextProfile);
   }
 
-  const isFollowPending = followProfile.isPending || unfollowProfile.isPending;
+  const isFollowPending = followProfile.isLoading || unfollowProfile.isLoading;
 
   return (
     <>
@@ -94,18 +96,21 @@ export default function ProfilePage() {
         <div className="user-info">
           <div className="container">
             <div className="row">
-              <div className="col-xs-12 col-md-10 offset-md-1">
+              <div className="col-xs-12 col-md-12">
                 <Avatar src={profile.image} alt={profile.username} className="user-img" />
                 <h4>{profile.username}</h4>
                 <p>{profile.bio || "This author has not added a bio yet."}</p>
-                <FollowButton
-                  authorName={profile.username}
-                  active={profile.following}
-                  followersCount={profile.followersCount}
-                  pending={isFollowPending}
-                  unauthenticated={!isAuthenticated}
-                  onClick={handleFollowClick}
-                />
+                {!isOwnProfile ? (
+                  <FollowButton
+                    authorName={profile.username}
+                    active={profile.following}
+                    className="action-btn"
+                    followersCount={profile.followersCount}
+                    pending={isFollowPending}
+                    unauthenticated={!isAuthenticated}
+                    onClick={handleFollowClick}
+                  />
+                ) : null}
               </div>
             </div>
           </div>
@@ -113,8 +118,8 @@ export default function ProfilePage() {
 
         <div className="container">
           <div className="row">
-            <div className="col-xs-12 col-md-10 offset-md-1">
-              <div className="articles-toggle">
+            <div className="col-xs-12 col-md-12">
+              <div className="articles-toggle posts-toggle">
                 <ul className="nav nav-pills outline-active">
                   <li className="nav-item">
                     <Link to={`/profile/${profile.username}`} className="nav-link active">
