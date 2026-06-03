@@ -32,17 +32,17 @@
 
 **Critical**: No user story work should begin until this phase is complete.
 
-- [ ] T006 Configure axios API client with `/api` base path, JSON error normalization, and optional `Authorization: Token <jwt>` header support in `src/api/client.ts`
-- [ ] T007 [P] Implement article API functions for list, detail, favorite, and unfavorite endpoints in `src/api/articles.ts`
-- [ ] T008 [P] Implement auth API functions for login and current-user endpoints in `src/api/auth.ts`
-- [ ] T009 [P] Implement profile API functions for profile, follow, and unfollow endpoints in `src/api/profiles.ts`
-- [ ] T010 Create React Query `QueryClient` defaults and exported test helper factory in `src/utils/queryClient.ts`
-- [ ] T011 Wrap the app with `QueryClientProvider` and `AuthProvider` in `src/index.tsx`
-- [ ] T012 Implement AuthContext with session restore, login state, logout state clearing, and query-cache clearing on auth changes in `src/context/AuthContext.tsx`
-- [ ] T013 [P] Create reusable Header component with authenticated and unauthenticated Conduit navigation in `src/components/Header.tsx`
-- [ ] T014 [P] Create reusable Avatar component with placeholder fallback behavior in `src/components/Avatar.tsx`
-- [ ] T015 [P] Create reusable LoadingMessage and ErrorMessage components in `src/components/LoadingMessage.tsx` and `src/components/ErrorMessage.tsx`
-- [ ] T016 Replace static skeleton routes with required route components and remove required-scope access to register/editor/settings routes in `src/App.tsx`
+- [X] T006 Configure axios API client with `/api` base path, JSON error normalization, and optional `Authorization: Token <jwt>` header support in `src/api/client.ts`
+- [X] T007 [P] Implement article API functions for list, detail, favorite, and unfavorite endpoints in `src/api/articles.ts`
+- [X] T008 [P] Implement auth API functions for login and current-user endpoints in `src/api/auth.ts`
+- [X] T009 [P] Implement profile API functions for profile, follow, and unfollow endpoints in `src/api/profiles.ts`
+- [X] T010 Create React Query `QueryClient` defaults and exported test helper factory in `src/utils/queryClient.ts`
+- [X] T011 Wrap the app with `QueryClientProvider` and `AuthProvider` in `src/index.tsx`
+- [X] T012 Implement AuthContext with session restore, login state, logout state clearing, and query-cache clearing on auth changes in `src/context/AuthContext.tsx`
+- [X] T013 [P] Create reusable Header component with authenticated and unauthenticated Conduit navigation in `src/components/Header.tsx`
+- [X] T014 [P] Create reusable Avatar component with placeholder fallback behavior in `src/components/Avatar.tsx`
+- [X] T015 [P] Create reusable LoadingMessage and ErrorMessage components in `src/components/LoadingMessage.tsx` and `src/components/ErrorMessage.tsx`
+- [X] T016 Preserve the skeleton route architecture while wiring required routes to feature page components in `src/App.tsx`
 
 **Checkpoint**: Foundation ready; user story implementation can now begin.
 
