@@ -18,11 +18,11 @@
 
 **Purpose**: Install planned dependencies and create the target source layout without changing feature behavior yet.
 
-- [ ] T001 Install runtime dependencies `@tanstack/react-query@4` and `axios` in `package.json`
-- [ ] T002 Create source directories `src/api`, `src/components`, `src/context`, `src/pages`, `src/queries`, `src/tests`, `src/types`, and `src/utils`
-- [ ] T003 [P] Add shared Article, Profile, User, and API response types in `src/types/article.ts`, `src/types/profile.ts`, and `src/types/user.ts`
-- [ ] T004 [P] Add date formatting helper with invalid-date fallback in `src/utils/date.ts`
-- [ ] T005 [P] Add browser storage helpers for auth session persistence in `src/utils/storage.ts`
+- [X] T001 Install runtime dependencies `@tanstack/react-query@4` and `axios` in `package.json`
+- [X] T002 Create source directories `src/api`, `src/components`, `src/context`, `src/pages`, `src/queries`, `src/tests`, `src/types`, and `src/utils`
+- [X] T003 [P] Add shared Article, Profile, User, and API response types in `src/types/article.ts`, `src/types/profile.ts`, and `src/types/user.ts`
+- [X] T004 [P] Add date formatting helper with invalid-date fallback in `src/utils/date.ts`
+- [X] T005 [P] Add browser storage helpers for auth session persistence in `src/utils/storage.ts`
 
 ---
 
