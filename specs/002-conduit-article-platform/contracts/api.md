@@ -1,20 +1,32 @@
 # API Contract: Conduit Article Platform
 
-This frontend consumes the provided Conduit service. Request and response bodies follow the RealWorld Conduit shape.
+Source of truth: `docs/schema/swagger.json` (Swagger 2.0), base path `/api`.
 
 ## Authentication
 
+Protected requests use the header:
+
+```text
+Authorization: Token <jwt>
+```
+
+The frontend stores the token after successful login and attaches it to protected favorite/follow/current-user requests.
+
+## Required Endpoints
+
 ### Login
 
-`POST /users/login`
+```text
+POST /api/users/login
+```
 
 Request:
 
 ```json
 {
   "user": {
-    "email": "user@example.com",
-    "password": "password"
+    "email": "alice@example.com",
+    "password": "I_<3-R0ber7"
   }
 }
 ```
@@ -24,53 +36,33 @@ Success response:
 ```json
 {
   "user": {
-    "email": "user@example.com",
-    "token": "jwt-token",
-    "username": "username",
-    "bio": null,
-    "image": null
+    "email": "alice@example.com",
+    "token": "<jwt>",
+    "username": "<username>",
+    "bio": "<bio>",
+    "image": "<image-url>"
   }
 }
 ```
 
-UI contract:
-- Store `user.token` after success.
-- Show validation or service errors on failure.
-- Redirect or return user to a useful authenticated state after success.
+Failures: `401` or `422` produce user-readable login errors.
 
 ### Current User
 
-`GET /user`
-
-Headers:
-
 ```text
-Authorization: Token <jwt-token>
+GET /api/user
 ```
 
-Success response:
-
-```json
-{
-  "user": {
-    "email": "user@example.com",
-    "token": "jwt-token",
-    "username": "username",
-    "bio": null,
-    "image": null
-  }
-}
-```
-
-UI contract:
-- Used to restore authenticated state after refresh when a stored token exists.
-- If the request fails because the token is invalid, clear stored authentication state.
-
-## Articles
+Auth required. Used to validate/restore a persisted session when appropriate.
 
 ### List Articles
 
-`GET /articles?limit=<limit>&offset=<offset>`
+```text
+GET /api/articles?limit=20&offset=0
+GET /api/articles?author=<username>&limit=20&offset=0
+```
+
+Auth optional. Include auth token when available so `favorited` and `following` reflect current-user state.
 
 Success response:
 
@@ -80,17 +72,17 @@ Success response:
     {
       "slug": "article-slug",
       "title": "Article title",
-      "description": "Article description",
+      "description": "Article summary",
       "body": "Article body",
-      "tagList": [],
-      "createdAt": "2026-06-02T00:00:00.000Z",
-      "updatedAt": "2026-06-02T00:00:00.000Z",
+      "tagList": ["react"],
+      "createdAt": "2026-06-03T12:00:00.000Z",
+      "updatedAt": "2026-06-03T12:00:00.000Z",
       "favorited": false,
       "favoritesCount": 0,
       "author": {
-        "username": "author",
-        "bio": null,
-        "image": null,
+        "username": "alice",
+        "bio": "",
+        "image": "",
         "following": false
       }
     }
@@ -99,172 +91,70 @@ Success response:
 }
 ```
 
-UI contract:
-- Render loading state while pending.
-- Render empty state when `articles` is empty.
-- Render pagination from `articlesCount`, `limit`, and current page.
-
 ### Get Article
 
-`GET /articles/:slug`
-
-Success response:
-
-```json
-{
-  "article": {
-    "slug": "article-slug",
-    "title": "Article title",
-    "description": "Article description",
-    "body": "Article body",
-    "tagList": [],
-    "createdAt": "2026-06-02T00:00:00.000Z",
-    "updatedAt": "2026-06-02T00:00:00.000Z",
-    "favorited": false,
-    "favoritesCount": 0,
-    "author": {
-      "username": "author",
-      "bio": null,
-      "image": null,
-      "following": false
-    }
-  }
-}
+```text
+GET /api/articles/{slug}
 ```
 
-UI contract:
-- Render article detail data and author relationship state.
-- Show not-found or error feedback if article cannot be loaded.
+Auth optional. Used for dedicated article pages.
 
 ### Favorite Article
 
-`POST /articles/:slug/favorite`
-
-Headers:
-
 ```text
-Authorization: Token <jwt-token>
+POST /api/articles/{slug}/favorite
+DELETE /api/articles/{slug}/favorite
 ```
 
-Success response:
-
-```json
-{
-  "article": {
-    "slug": "article-slug",
-    "favorited": true,
-    "favoritesCount": 1
-  }
-}
-```
-
-UI contract:
-- Require authentication before calling.
-- Disable the clicked favorite control while pending.
-- After success, update `favorited` and `favoritesCount` from the returned article.
-
-### Unfavorite Article
-
-`DELETE /articles/:slug/favorite`
-
-Headers:
-
-```text
-Authorization: Token <jwt-token>
-```
-
-Success response:
-
-```json
-{
-  "article": {
-    "slug": "article-slug",
-    "favorited": false,
-    "favoritesCount": 0
-  }
-}
-```
-
-UI contract:
-- Require authentication before calling.
-- Disable the clicked favorite control while pending.
-- After success, update `favorited` and `favoritesCount` from the returned article.
-
-## Profiles
+Auth required. Both operations return `SingleArticleResponse`; the frontend updates `favorited` and `favoritesCount` from the returned article.
 
 ### Get Profile
 
-`GET /profiles/:username`
-
-Success response:
-
-```json
-{
-  "profile": {
-    "username": "author",
-    "bio": null,
-    "image": null,
-    "following": false
-  }
-}
+```text
+GET /api/profiles/{username}
 ```
 
-UI contract:
-- Render placeholder avatar when `image` is missing.
-- Load authored articles separately using the article list endpoint with author filtering.
+Auth optional. Used for profile page header and author metadata. Swagger exposes `username`, `bio`, `image`, and `following`; follower count is not guaranteed.
 
 ### Follow Profile
 
-`POST /profiles/:username/follow`
-
-Headers:
-
 ```text
-Authorization: Token <jwt-token>
+POST /api/profiles/{username}/follow
+DELETE /api/profiles/{username}/follow
 ```
 
-Success response:
+Auth required. Both operations return `ProfileResponse`; the frontend updates `following` from the returned profile and updates follower count only if a count is present in the response.
 
-```json
-{
-  "profile": {
-    "username": "author",
-    "bio": null,
-    "image": null,
-    "following": true
-  }
-}
-```
+## Out of Scope Endpoints
 
-UI contract:
-- Require authentication before calling.
-- Disable the clicked follow control while pending.
-- After success, update the displayed follow state from the returned profile.
+The following Swagger capabilities are intentionally not part of the required implementation:
 
-### Unfollow Profile
+- User registration.
+- Article create/update/delete.
+- Comments.
+- Tag filtering or tag browsing.
+- Settings.
+- Favorited-articles profile tab, unless implemented only as non-required polish.
 
-`DELETE /profiles/:username/follow`
+## Error Contract
 
-Headers:
+The frontend must normalize API failures into readable messages:
 
-```text
-Authorization: Token <jwt-token>
-```
+- `401`: session missing/expired or invalid credentials.
+- `422`: backend validation or unexpected error.
+- Network failure: backend/database unavailable or request blocked.
 
-Success response:
+Required UI behavior is to keep the previous stable state where possible and show an error instead of replacing the page with static placeholder data.
 
-```json
-{
-  "profile": {
-    "username": "author",
-    "bio": null,
-    "image": null,
-    "following": false
-  }
-}
-```
+## Frontend Query Contract
 
-UI contract:
-- Require authentication before calling.
-- Disable the clicked follow control while pending.
-- After success, update the displayed follow state from the returned profile.
+React Query hooks sit above the raw API modules and expose page-ready server state:
+
+- Article list query returns `{ articles, articlesCount }` plus loading/error/fetching states.
+- Article detail query returns `article` plus loading/error/fetching states.
+- Profile query returns `profile` plus loading/error/fetching states.
+- Login mutation returns `user`, persists the session, and invalidates current-user dependent data.
+- Favorite mutation returns the updated `article` and refreshes affected article list/detail queries.
+- Follow mutation returns the updated `profile` and refreshes affected profile/article metadata queries.
+
+Query keys must include route parameters and pagination parameters so homepage, detail, and profile data do not overwrite each other.

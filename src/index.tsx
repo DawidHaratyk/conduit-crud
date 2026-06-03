@@ -1,12 +1,20 @@
 import React from "react";
 import ReactDOM from "react-dom";
+import { QueryClientProvider } from "@tanstack/react-query";
 
 import App from "./App";
+import { AuthProvider } from "./context/AuthContext";
 import reportWebVitals from "./reportWebVitals";
+import { appQueryClient } from "./utils/queryClient";
+import "./index.css";
 
 ReactDOM.render(
   <React.StrictMode>
-    <App />
+    <QueryClientProvider client={appQueryClient}>
+      <AuthProvider>
+        <App />
+      </AuthProvider>
+    </QueryClientProvider>
   </React.StrictMode>,
   document.getElementById("root")
 );
