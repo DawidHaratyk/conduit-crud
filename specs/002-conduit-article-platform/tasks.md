@@ -78,11 +78,11 @@
 
 ### Implementation for User Story 2
 
-- [ ] T023 [P] [US2] Extend article React Query hooks with `["article", slug]` detail query and favorite/unfavorite mutation shells in `src/queries/articles.ts`
-- [ ] T024 [P] [US2] Create FollowButton presentational component that supports active, pending, optional count, and unauthenticated states in `src/components/FollowButton.tsx`
-- [ ] T025 [P] [US2] Create FavoriteButton presentational component that supports active, pending, count, and unauthenticated states in `src/components/FavoriteButton.tsx`
-- [ ] T026 [US2] Implement ArticlePage with live article detail, body rendering, Conduit article metadata, loading/error states, and comments omitted in `src/pages/ArticlePage.tsx`
-- [ ] T027 [US2] Wire `/:slug` route to ArticlePage and remove static Article required routing in `src/App.tsx`
+- [X] T023 [P] [US2] Extend article React Query hooks with `["article", slug]` detail query and favorite/unfavorite mutation shells in `src/queries/articles.ts`
+- [X] T024 [P] [US2] Create FollowButton presentational component that supports active, pending, optional count, and unauthenticated states in `src/components/FollowButton.tsx`
+- [X] T025 [P] [US2] Create FavoriteButton presentational component that supports active, pending, count, and unauthenticated states in `src/components/FavoriteButton.tsx`
+- [X] T026 [US2] Implement ArticlePage with live article detail, body rendering, Conduit article metadata, loading/error states, and comments omitted in `src/pages/ArticlePage.tsx`
+- [X] T027 [US2] Wire `/:slug` route to ArticlePage and remove static Article required routing in `src/App.tsx`
 
 **Checkpoint**: User Stories 1 and 2 both work independently.
 

@@ -74,10 +74,14 @@ src/
 │   └── LoadingMessage.tsx
 ├── context/
 │   └── AuthContext.tsx
+├── mutations/
+│   ├── useFavoriteArticle.ts
+│   └── useUnfavoriteArticle.ts
 ├── queries/
-│   ├── articles.ts
-│   ├── auth.ts
-│   └── profiles.ts
+│   ├── useArticleQuery.ts
+│   ├── useArticlesQuery.ts
+│   ├── useProfileQuery.ts
+│   └── useProfileArticlesQuery.ts
 ├── pages/
 │   ├── ArticlePage.tsx
 │   ├── HomePage.tsx
@@ -101,7 +105,7 @@ src/
 └── react-app-env.d.ts
 ```
 
-**Structure Decision**: Use a single frontend project. Keep the existing CRA root, migrate the provided static page templates into route-level `pages/`, extract repeated Conduit markup into small reusable `components/`, isolate raw backend calls under `api/`, wrap server-state reads/writes in React Query hooks under `queries/`, and keep shared domain shapes in `types/`. Do not add a separate frontend/backend split because the backend is supplied as an external Docker image.
+**Structure Decision**: Use a single frontend project. Keep the existing CRA root, migrate the provided static page templates into route-level `pages/`, extract repeated Conduit markup into small reusable `components/`, isolate raw backend calls under `api/`, place React Query read hooks in `queries/`, place React Query write hooks in `mutations/`, keep one custom hook per file with hook-local query keys, and keep shared domain shapes in `types/`. Do not add a separate frontend/backend split because the backend is supplied as an external Docker image.
 
 ## Complexity Tracking
 

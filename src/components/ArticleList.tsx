@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import { ARTICLE_PAGE_SIZE, useArticlesQuery } from "../queries/articles";
+import { ARTICLE_PAGE_SIZE, useArticlesQuery } from "../queries/useArticlesQuery";
 import ArticleCard from "./ArticleCard";
 import ErrorMessage from "./ErrorMessage";
 import LoadingMessage from "./LoadingMessage";
