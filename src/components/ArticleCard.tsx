@@ -1,34 +1,69 @@
-import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, useHistory, useLocation } from "react-router-dom";
 
+import { useFavoriteArticle } from "../mutations/useFavoriteArticle";
+import { useUnfavoriteArticle } from "../mutations/useUnfavoriteArticle";
 import { Article } from "../types/article";
 import { formatArticleDate } from "../utils/date";
 import Avatar from "./Avatar";
+import FavoriteButton from "./FavoriteButton";
+import { useAuth } from "../context/AuthContext";
 
 interface ArticleCardProps {
   article: Article;
 }
 
 export default function ArticleCard({ article }: ArticleCardProps) {
+  const history = useHistory();
+  const location = useLocation();
+  const { isAuthenticated } = useAuth();
+
+  const [currentArticle, setCurrentArticle] = useState(article);
+
+  const favoriteArticle = useFavoriteArticle();
+  const unfavoriteArticle = useUnfavoriteArticle();
+
+  useEffect(() => {
+    setCurrentArticle(article);
+  }, [article]);
+
+  async function handleFavoriteClick() {
+    if (!isAuthenticated) {
+      history.push("/login", { from: { pathname: location.pathname } });
+      return;
+    }
+
+    const mutation = currentArticle.favorited ? unfavoriteArticle : favoriteArticle;
+    const response = await mutation.mutateAsync(currentArticle.slug);
+    setCurrentArticle(response.article);
+  }
+
+  const isPending = favoriteArticle.isPending || unfavoriteArticle.isPending;
+
   return (
     <div className="article-preview">
       <div className="article-meta">
-        <Link to={`/profile/${article.author.username}`}>
-          <Avatar src={article.author.image} alt={article.author.username} />
+        <Link to={`/profile/${currentArticle.author.username}`}>
+          <Avatar src={currentArticle.author.image} alt={currentArticle.author.username} />
         </Link>
         <div className="info">
-          <Link to={`/profile/${article.author.username}`} className="author">
-            {article.author.username}
+          <Link to={`/profile/${currentArticle.author.username}`} className="author">
+            {currentArticle.author.username}
           </Link>
-          <span className="date">{formatArticleDate(article.createdAt)}</span>
+          <span className="date">{formatArticleDate(currentArticle.createdAt)}</span>
         </div>
-        <button className="btn btn-outline-primary btn-sm pull-xs-right" type="button">
-          <i className="ion-heart" /> {article.favoritesCount}
-        </button>
+        <FavoriteButton
+          favoritesCount={currentArticle.favoritesCount}
+          active={currentArticle.favorited}
+          pending={isPending}
+          unauthenticated={!isAuthenticated}
+          onClick={handleFavoriteClick}
+        />
       </div>
 
-      <Link to={`/${article.slug}`} className="preview-link">
-        <h1>{article.title}</h1>
-        <p>{article.description}</p>
+      <Link to={`/${currentArticle.slug}`} className="preview-link">
+        <h1>{currentArticle.title}</h1>
+        <p>{currentArticle.description}</p>
         <span>Read more...</span>
       </Link>
     </div>

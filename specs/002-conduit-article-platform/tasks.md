@@ -135,15 +135,15 @@
 
 ### Tests for User Story 5
 
-- [ ] T038 [P] [US5] Add FavoriteButton behavior test for active state, pending disabled state, count display, and unauthenticated action in `src/tests/FavoriteButton.test.tsx`
+- [X] T038 [P] [US5] Add FavoriteButton behavior test for active state, pending disabled state, count display, and unauthenticated action in `src/tests/FavoriteButton.test.tsx`
 
 ### Implementation for User Story 5
 
-- [ ] T039 [US5] Complete favorite/unfavorite mutations with returned article synchronization and invalidation of article list/detail/profile article queries in `src/queries/articles.ts`
-- [ ] T040 [US5] Complete follow/unfollow mutations with returned profile synchronization and invalidation of profile/article metadata queries in `src/queries/profiles.ts`
-- [ ] T041 [US5] Connect FavoriteButton to authenticated favorite/unfavorite behavior in ArticleCard, ArticlePage, and HomePage through `src/components/FavoriteButton.tsx`, `src/components/ArticleCard.tsx`, and `src/pages/ArticlePage.tsx`
-- [ ] T042 [US5] Connect FollowButton to authenticated follow/unfollow behavior in ArticlePage and ProfilePage through `src/components/FollowButton.tsx`, `src/pages/ArticlePage.tsx`, and `src/pages/ProfilePage.tsx`
-- [ ] T043 [US5] Redirect unauthenticated favorite/follow attempts to `/login` without mutating server state in `src/components/FavoriteButton.tsx` and `src/components/FollowButton.tsx`
+- [X] T039 [US5] Complete favorite/unfavorite mutations with returned article synchronization and invalidation of article list/detail/profile article queries in `src/mutations/useFavoriteArticle.ts` and `src/mutations/useUnfavoriteArticle.ts`
+- [X] T040 [US5] Complete follow/unfollow mutations with returned profile synchronization and invalidation of profile/article metadata queries in `src/mutations/useFollowProfile.ts` and `src/mutations/useUnfollowProfile.ts`
+- [X] T041 [US5] Connect FavoriteButton to authenticated favorite/unfavorite behavior in ArticleCard, ArticlePage, and HomePage through `src/components/FavoriteButton.tsx`, `src/components/ArticleCard.tsx`, and `src/pages/ArticlePage.tsx`
+- [X] T042 [US5] Connect FollowButton to authenticated follow/unfollow behavior in ArticlePage and ProfilePage through `src/components/FollowButton.tsx`, `src/pages/ArticlePage.tsx`, and `src/pages/ProfilePage.tsx`
+- [X] T043 [US5] Redirect unauthenticated favorite/follow attempts to `/login` without mutating server state in `src/components/FavoriteButton.tsx` and `src/components/FollowButton.tsx`
 
 **Checkpoint**: All required user stories are independently functional.
 

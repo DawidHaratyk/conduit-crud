@@ -4,6 +4,26 @@ import { MemoryRouter } from "react-router-dom";
 import ArticleCard from "../components/ArticleCard";
 import { Article } from "../types/article";
 
+jest.mock("../context/AuthContext", () => ({
+  useAuth: () => ({
+    isAuthenticated: false,
+  }),
+}));
+
+jest.mock("../mutations/useFavoriteArticle", () => ({
+  useFavoriteArticle: () => ({
+    isLoading: false,
+    mutateAsync: jest.fn(),
+  }),
+}));
+
+jest.mock("../mutations/useUnfavoriteArticle", () => ({
+  useUnfavoriteArticle: () => ({
+    isLoading: false,
+    mutateAsync: jest.fn(),
+  }),
+}));
+
 const article: Article = {
   slug: "how-to-build-webapps-that-scale",
   title: "How to build webapps that scale",

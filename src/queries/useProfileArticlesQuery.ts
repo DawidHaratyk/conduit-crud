@@ -5,6 +5,11 @@ import { ArticleListParams, ArticlesResponse } from "../types/article";
 
 export const PROFILE_ARTICLE_PAGE_SIZE = 10;
 
+export const profileArticlesQueryKeys = {
+  all: ["articles", "author"] as const,
+  list: (username: string, params: ArticleListParams) => ["articles", "author", username, params] as const,
+};
+
 export function useProfileArticlesQuery(username: string, params: ArticleListParams = {}) {
   const normalizedParams = {
     limit: params.limit ?? PROFILE_ARTICLE_PAGE_SIZE,
@@ -13,7 +18,7 @@ export function useProfileArticlesQuery(username: string, params: ArticleListPar
   };
 
   return useQuery<ArticlesResponse>({
-    queryKey: ["articles", "author", username, normalizedParams],
+    queryKey: profileArticlesQueryKeys.list(username, normalizedParams),
     queryFn: () => getArticles(normalizedParams),
     enabled: Boolean(username),
     keepPreviousData: true,

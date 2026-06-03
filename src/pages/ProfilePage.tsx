@@ -1,4 +1,5 @@
-import { Link, useParams } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, useHistory, useLocation, useParams } from "react-router-dom";
 
 import Avatar from "../components/Avatar";
 import ErrorMessage from "../components/ErrorMessage";
@@ -7,16 +8,30 @@ import Header from "../components/Header";
 import LoadingMessage from "../components/LoadingMessage";
 import ProfileArticleList from "../components/ProfileArticleList";
 import { useAuth } from "../context/AuthContext";
+import { useFollowProfile } from "../mutations/useFollowProfile";
+import { useUnfollowProfile } from "../mutations/useUnfollowProfile";
 import { useProfileQuery } from "../queries/useProfileQuery";
+import { Profile } from "../types/profile";
 
 interface ProfileRouteParams {
   username: string;
 }
 
 export default function ProfilePage() {
+  const history = useHistory();
+  const location = useLocation();
   const { username = "" } = useParams<ProfileRouteParams>();
+
+  const [currentProfile, setCurrentProfile] = useState<Profile | null>(null);
+
   const { isAuthenticated } = useAuth();
   const { data, error, isError, isLoading } = useProfileQuery(username);
+  const followProfile = useFollowProfile();
+  const unfollowProfile = useUnfollowProfile();
+
+  useEffect(() => {
+    setCurrentProfile(data || null);
+  }, [data]);
 
   if (isLoading) {
     return (
@@ -44,6 +59,25 @@ export default function ProfilePage() {
     );
   }
 
+  if (!currentProfile) {
+    return null;
+  }
+
+  const profile = currentProfile;
+
+  async function handleFollowClick() {
+    if (!isAuthenticated) {
+      history.push("/login", { from: { pathname: location.pathname } });
+      return;
+    }
+
+    const mutation = profile.following ? unfollowProfile : followProfile;
+    const nextProfile = await mutation.mutateAsync(profile.username);
+    setCurrentProfile(nextProfile);
+  }
+
+  const isFollowPending = followProfile.isPending || unfollowProfile.isPending;
+
   return (
     <>
       <Header />
@@ -52,14 +86,16 @@ export default function ProfilePage() {
           <div className="container">
             <div className="row">
               <div className="col-xs-12 col-md-10 offset-md-1">
-                <Avatar src={data.image} alt={data.username} className="user-img" />
-                <h4>{data.username}</h4>
-                <p>{data.bio || "This author has not added a bio yet."}</p>
+                <Avatar src={profile.image} alt={profile.username} className="user-img" />
+                <h4>{profile.username}</h4>
+                <p>{profile.bio || "This author has not added a bio yet."}</p>
                 <FollowButton
-                  authorName={data.username}
-                  active={data.following}
-                  followersCount={data.followersCount}
+                  authorName={profile.username}
+                  active={profile.following}
+                  followersCount={profile.followersCount}
+                  pending={isFollowPending}
                   unauthenticated={!isAuthenticated}
+                  onClick={handleFollowClick}
                 />
               </div>
             </div>
@@ -72,7 +108,7 @@ export default function ProfilePage() {
               <div className="articles-toggle">
                 <ul className="nav nav-pills outline-active">
                   <li className="nav-item">
-                    <Link to={`/profile/${data.username}`} className="nav-link active">
+                    <Link to={`/profile/${profile.username}`} className="nav-link active">
                       My Articles
                     </Link>
                   </li>
@@ -82,7 +118,7 @@ export default function ProfilePage() {
                 </ul>
               </div>
 
-              <ProfileArticleList username={data.username} />
+              <ProfileArticleList username={profile.username} />
             </div>
           </div>
         </div>
