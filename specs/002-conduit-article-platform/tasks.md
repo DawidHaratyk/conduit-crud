@@ -113,15 +113,15 @@
 
 ### Tests for User Story 4
 
-- [ ] T032 [P] [US4] Add LoginPage behavior test for email/password submission, pending state, and error display in `src/tests/LoginPage.test.tsx`
+- [X] T032 [P] [US4] Add LoginPage behavior test for email/password submission, pending state, and error display in `src/tests/LoginPage.test.tsx`
 
 ### Implementation for User Story 4
 
-- [ ] T033 [P] [US4] Add login and current-user React Query mutations/queries that coordinate with AuthContext in `src/queries/auth.ts`
-- [ ] T034 [US4] Implement LoginPage with email/password form, valid credential support, pending state, and API error display in `src/pages/LoginPage.tsx`
-- [ ] T035 [US4] Implement LogoutPage that clears session/query cache and redirects to homepage in `src/pages/LogoutPage.tsx`
-- [ ] T036 [US4] Wire `/login` and `/logout` routes to LoginPage and LogoutPage in `src/App.tsx`
-- [ ] T037 [US4] Update Header authenticated navigation to show username/logout and unauthenticated navigation to show sign-in only in `src/components/Header.tsx`
+- [X] T033 [P] [US4] Add login React Query hook that coordinates with AuthContext in `src/mutations/useLogin.ts`
+- [X] T034 [US4] Implement LoginPage with email/password form, valid credential support, pending state, and API error display in `src/pages/LoginPage.tsx`
+- [X] T035 [US4] Implement LogoutPage that clears session/query cache and redirects to homepage in `src/pages/LogoutPage.tsx`
+- [X] T036 [US4] Wire `/login` and `/logout` routes to LoginPage and LogoutPage in `src/App.tsx`
+- [X] T037 [US4] Update Header authenticated navigation to show username/logout and unauthenticated navigation to show sign-in only in `src/components/Header.tsx`
 
 **Checkpoint**: User Story 4 works independently and enables authenticated actions for later stories.
 
@@ -219,7 +219,7 @@ Task: "T029 [P] [US3] Add author article list query key [\"articles\", \"author\
 
 ```text
 Task: "T032 [P] [US4] Add LoginPage behavior test for email/password submission, pending state, and error display in src/tests/LoginPage.test.tsx"
-Task: "T033 [P] [US4] Add login and current-user React Query mutations/queries that coordinate with AuthContext in src/queries/auth.ts"
+Task: "T033 [P] [US4] Add login React Query hook that coordinates with AuthContext in src/mutations/useLogin.ts"
 ```
 
 ---

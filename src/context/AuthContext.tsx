@@ -26,6 +26,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return () => setAuthTokenProvider(null);
   }, [session]);
 
+  const clearAuthState = useCallback(() => {
+    clearSession();
+    setSession(null);
+    queryClient.clear();
+  }, [queryClient]);
+
   const login = useCallback(
     async (credentials: LoginCredentials) => {
       const user = await loginUser(credentials);
@@ -41,10 +47,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   );
 
   const logout = useCallback(() => {
-    clearSession();
-    setSession(null);
-    queryClient.clear();
-  }, [queryClient]);
+    clearAuthState();
+  }, [clearAuthState]);
 
   const auth = useMemo<AuthContextValue>(
     () => ({
