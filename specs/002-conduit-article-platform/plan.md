@@ -1,36 +1,34 @@
 # Implementation Plan: Conduit Article Platform
 
-**Branch**: `master` | **Date**: 2026-06-02 | **Spec**: [spec.md](./spec.md)
+**Branch**: `002-conduit-article-platform` | **Date**: 2026-06-03 | **Spec**: [spec.md](./spec.md)
 
 **Input**: Feature specification from `specs/002-conduit-article-platform/spec.md`
 
-**Note**: Spec Kit branch creation previously failed because the Codex sandbox blocked `.git/index.lock`; planning continues against the active feature directory recorded in `.specify/feature.json`.
-
 ## Summary
 
-Build the existing Conduit skeleton into a functional Medium-like article platform. The implementation will keep the provided Conduit visual design and React 17 app shell, replace static page placeholders with typed data flows, add authenticated session state, and support article browsing, article details, author profiles, login/logout, favorites, and follows.
+Build the provided Create React App Conduit skeleton into the required article browsing application. The implementation will preserve the existing Conduit HTML/CSS visual language, replace static template data with live backend data, add authenticated session handling, and support article list, article detail, author profile, login, logout, favorite, and follow flows.
 
-The technical approach is a single React + TypeScript frontend using React Router 5, an axios API client with token attachment, AuthContext for global authentication state, local page state for server data and pending actions, and the existing Jest + React Testing Library setup for focused component and flow tests.
+The technical approach is a single React 17 + TypeScript frontend using the existing CRA and React Router setup, small typed API client modules around the provided Swagger contract, TanStack React Query v4 for server-state queries/mutations, context-based authentication state, and focused Jest + React Testing Library tests that showcase behavior without aiming for exhaustive coverage.
 
 ## Technical Context
 
-**Language/Version**: TypeScript 4.4.4, React 17.0.2, Node >=14.0.0 per `package.json`
+**Language/Version**: TypeScript 4.4.4 with React 17.0.2 in the provided Create React App skeleton. The skeleton can behave like plain JavaScript, but this plan keeps TypeScript and adds practical domain types because the project already has TypeScript configuration and type dependencies.
 
-**Primary Dependencies**: React, React DOM, React Router DOM 5.3.0, react-scripts 4.0.3, axios to be added for HTTP client/interceptor behavior
+**Primary Dependencies**: Existing React, React DOM, React Router DOM 5.3.0, react-scripts 4.0.3, Jest, and React Testing Library. Add `@tanstack/react-query` v4 for server-state caching/mutations because the skeleton uses React 17; add `axios` for HTTP client/interceptor behavior if useful; optionally add a Markdown renderer only if article-body rendering is implemented. Avoid design-system dependencies because the supplied Conduit styling must remain unchanged.
 
-**Storage**: Browser localStorage for authentication token and persisted current-user session metadata; remote Conduit service for articles, profiles, favorites, follows, and user identity
+**Storage**: Browser `localStorage` for persisted auth token/current user session metadata. Remote Conduit backend/database container state for articles, profiles, favorites, follows, and login.
 
-**Testing**: Jest and React Testing Library from the existing CRA test setup; add focused tests for `FavoriteButton` behavior and login flow
+**Testing**: Jest and React Testing Library from CRA. Add at least one focused automated test, with preferred coverage around reusable favorite/follow button behavior or login flow because those demonstrate state, async behavior, and user interaction.
 
-**Target Platform**: Browser-based frontend, production build served by the provided Docker/Nginx setup on port 80
+**Target Platform**: Browser frontend served from the production Docker/Nginx image on port 80 and reviewed locally at `http://localhost:8080/`; development server remains available through CRA when needed.
 
-**Project Type**: Single frontend web application
+**Project Type**: Single frontend web application.
 
-**Performance Goals**: Homepage and detail/profile routes show loading feedback immediately, article navigation remains responsive on common phone/tablet/desktop viewports, and relationship toggles visibly settle after successful operations without a page refresh
+**Performance Goals**: Required pages render loading feedback immediately; article list/detail/profile content becomes usable promptly once backend responses arrive; React Query cache reuse keeps return navigation responsive; favorite/follow controls block duplicate submissions while pending and settle without full page refresh.
 
-**Constraints**: Preserve Conduit design and hosted CSS conventions; keep implementation compatible with React Router 5 hash routing unless Docker/runtime verification proves browser routing is safe; prevent duplicate favorite/follow requests while a control is pending; keep member-only actions gated by authentication
+**Constraints**: Use the provided CRA skeleton; preserve Conduit design and provided template structure where practical; omit registration, comments, editor/settings functionality, and tag behavior from required scope; use dependencies conservatively; choose React Query v4 rather than v5 to stay compatible with React 17; keep the frontend runnable beside the existing backend/database Docker Compose services; support the assignment Docker build/run commands.
 
-**Scale/Scope**: Five user-facing routes (`/`, `/login`, `/article/:slug`, `/profile/:username`, fallback/not found), typed client modules for articles/auth/profiles, reusable article/favorite/follow/avatar/header/loading/error components, and two primary test areas
+**Scale/Scope**: Five required user-facing flows: homepage article list, article detail, author profile, login/logout, and favorite/follow interactions. Implementation touches `src/` only plus dependency metadata if a dependency is added.
 
 ## Constitution Check
 
@@ -54,8 +52,6 @@ specs/002-conduit-article-platform/
 ├── quickstart.md
 ├── contracts/
 │   └── api.md
-├── checklists/
-│   └── requirements.md
 └── tasks.md
 ```
 
@@ -69,24 +65,25 @@ src/
 │   ├── auth.ts
 │   └── profiles.ts
 ├── components/
-│   ├── ArticleCard/
-│   ├── Avatar/
-│   ├── ErrorMessage/
-│   ├── FavoriteButton/
-│   ├── FollowButton/
-│   ├── Header/
-│   └── LoadingSpinner/
+│   ├── ArticleCard.tsx
+│   ├── Avatar.tsx
+│   ├── ErrorMessage.tsx
+│   ├── FavoriteButton.tsx
+│   ├── FollowButton.tsx
+│   ├── Header.tsx
+│   └── LoadingMessage.tsx
 ├── context/
 │   └── AuthContext.tsx
-├── hooks/
-│   ├── useApi.ts
-│   └── useAuth.ts
+├── queries/
+│   ├── articles.ts
+│   ├── auth.ts
+│   └── profiles.ts
 ├── pages/
-│   ├── ArticlePage/
-│   ├── HomePage/
-│   ├── LoginPage/
-│   ├── NotFoundPage/
-│   └── ProfilePage/
+│   ├── ArticlePage.tsx
+│   ├── HomePage.tsx
+│   ├── LoginPage.tsx
+│   ├── LogoutPage.tsx
+│   └── ProfilePage.tsx
 ├── tests/
 │   ├── FavoriteButton.test.tsx
 │   └── LoginPage.test.tsx
@@ -96,24 +93,15 @@ src/
 │   └── user.ts
 ├── utils/
 │   ├── date.ts
+│   ├── queryClient.ts
 │   └── storage.ts
 ├── App.tsx
 ├── index.tsx
-├── reportWebVitals.ts
 ├── setupTests.ts
 └── react-app-env.d.ts
 ```
 
-**Structure Decision**: Use a single frontend project. Move the current flat placeholder screens into route-specific `pages/` folders, extract repeated Conduit UI into reusable `components/`, keep remote service calls in `api/`, keep shared session state in `context/`, and keep domain shapes in `types/`.
-
-## Implementation Notes
-
-- Keep the Conduit CSS classes and hosted `main.css` already referenced by `public/index.html`.
-- Keep hash routing from the current `App.tsx` unless final Docker verification confirms the Nginx config rewrites browser routes correctly.
-- Prefer AuthContext plus small custom hooks over zustand because only authenticated user/token state is global.
-- Do not introduce React Query for this scope; local route state and explicit reload/update functions are enough for five routes and avoid another dependency.
-- Add axios because the requested plan depends on an interceptor that attaches the `Authorization` header.
-- Existing static pages (`ArticleList`, `Article`, `Profile`, `LoginRegister`, `Logout`) can be replaced or migrated into the new page/component structure.
+**Structure Decision**: Use a single frontend project. Keep the existing CRA root, migrate the provided static page templates into route-level `pages/`, extract repeated Conduit markup into small reusable `components/`, isolate raw backend calls under `api/`, wrap server-state reads/writes in React Query hooks under `queries/`, and keep shared domain shapes in `types/`. Do not add a separate frontend/backend split because the backend is supplied as an external Docker image.
 
 ## Complexity Tracking
 

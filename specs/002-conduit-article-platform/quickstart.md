@@ -2,10 +2,15 @@
 
 ## Prerequisites
 
-- Node.js compatible with the project `package.json` engine.
-- npm installed.
-- Access to the provided Conduit service and credentials.
-- Docker available for final container verification.
+- Node.js compatible with the existing CRA setup (`>=14.0.0` per `package.json`).
+- Docker available for assignment verification.
+- Backend/database services running with:
+
+```bash
+docker-compose up
+```
+
+The backend should be reachable on `http://localhost:3000` and the database on `localhost:3306`.
 
 ## Install
 
@@ -13,65 +18,58 @@
 npm install
 ```
 
-If axios has not been added yet, install it before implementation:
+Expected added runtime dependencies for the planned implementation:
 
 ```bash
-npm install axios
+npm install @tanstack/react-query@4 axios
 ```
 
-## Run Locally
+Use React Query v4 for compatibility with the provided React 17 skeleton.
+
+## Development Server
 
 ```bash
 npm start
 ```
 
-Open the local development URL printed by Create React App.
+Open `http://localhost:3000` for local frontend development if the backend is already running on the same port, adjust the frontend dev server port when prompted or use a proxy/runtime base URL as implemented.
 
-## Expected Routes
+## Tests
 
-- `/#/` shows the article list.
-- `/#/login` shows the login form.
-- `/#/article/:slug` shows article details.
-- `/#/profile/:username` shows author profile details.
-- Unknown routes show the not found page.
-
-## Verification Checklist
-
-- Homepage loads article cards with pagination.
-- Article card links open article details.
-- Author links open profile pages.
-- Login succeeds with provided credentials.
-- Authenticated state remains after refresh.
-- Logout clears authenticated state and returns to homepage.
-- Favorite and unfavorite controls update count and visual state after success.
-- Follow and unfollow controls update visual state after success.
-- Missing profile image renders a placeholder.
-- Loading and error states are visible for article, profile, auth, favorite, follow, and logout operations.
-- Layout remains usable on phone, tablet, and desktop viewport widths.
-
-## Test
+Run focused tests once:
 
 ```bash
-npm test
+npm test -- --watchAll=false
 ```
 
-Focused test coverage should include:
-- `FavoriteButton` active/inactive, pending, unauthenticated, and success states.
-- Login flow success, invalid credentials error, and persisted session restore.
+Expected coverage scope: at least one focused React behavior test, preferably favorite/follow interaction or login flow.
 
-## Build
+## Production Build
 
 ```bash
 npm run build
 ```
 
-## Docker Verification
+## Assignment Docker Verification
 
-Build and run using the provided assignment Docker setup:
+Build and run the frontend container:
 
 ```bash
-docker build -t conduit-article-platform .
-docker run --rm -p 8080:80 conduit-article-platform
+docker build -t job-assignment-frontend-engineer .
+docker run --rm -p 8080:80 job-assignment-frontend-engineer
 ```
 
-Open `http://localhost:8080` and verify the same browse, detail, profile, login, logout, favorite, and follow flows.
+Open `http://localhost:8080/`.
+
+## Manual Acceptance Smoke Test
+
+1. Homepage shows article list entries with title, description, date, author, favorite count, and favorite control.
+2. Selecting an article opens its dedicated article page.
+3. Selecting an author opens the author's profile page.
+4. Profile page shows author details, avatar or placeholder, follow control, and authored articles.
+5. Login page accepts `alice@example.com` / `I_<3-R0ber7`.
+6. Login page accepts `bob@example.com` / `4L1ce-I5 mY_li3f`.
+7. Logout clears session and returns to homepage.
+8. Favorite controls visually toggle and count updates after successful operations.
+9. Follow controls visually toggle; follower count appears and updates only if backend data provides it.
+10. Required pages show loading/error/empty states instead of static template placeholders.
